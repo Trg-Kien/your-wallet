@@ -129,6 +129,12 @@ if ($badSummaryResp.StatusCode -ne 400) {
     throw "Expected 400 on invalid POST /api/budget-summary, got $($badSummaryResp.StatusCode)"
 }
 
+Write-Host "==> Checking POST /api/budget-summary (malformed JSON -> 400)"
+$malformedJsonResp = Invoke-HttpCheck -Method 'POST' -Url "$NormalizedBaseUrl/api/budget-summary" -Body '{"year":2026,'
+if ($malformedJsonResp.StatusCode -ne 400) {
+    throw "Expected 400 on malformed JSON POST /api/budget-summary, got $($malformedJsonResp.StatusCode)"
+}
+
 Write-Host "==> Checking /api/ocr-receipt method & auth guards"
 $ocrGetResp = Invoke-HttpCheck -Method 'GET' -Url "$NormalizedBaseUrl/api/ocr-receipt"
 if ($ocrGetResp.StatusCode -ne 405) {

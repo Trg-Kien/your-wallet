@@ -93,31 +93,49 @@ export async function readJsonBody(req, { maxBytes }) {
     }
   }
 
-  if (req && req.body !== undefined) {
-    if (Buffer.isBuffer(req.body)) {
-      if (req.body.length > maxBytes) {
+  let hasPreparsedBody = false;
+  let parsedBody;
+  if (req) {
+    try {
+      parsedBody = req.body;
+      hasPreparsedBody = parsedBody !== undefined;
+    } catch (err) {
+      if (err?.status === 413 || err?.statusCode === 413 || err?.type === 'entity.too.large') {
         throw new HttpError(
           413,
           'PAYLOAD_TOO_LARGE',
           `Request body exceeds maximum size of ${maxBytes} bytes.`,
         );
       }
-      return parseJsonObjectText(req.body.toString('utf8'));
+      throw new HttpError(400, 'INVALID_JSON', 'Malformed JSON request body.');
     }
+  }
 
-    if (typeof req.body === 'string') {
-      if (Buffer.byteLength(req.body, 'utf8') > maxBytes) {
+  if (hasPreparsedBody) {
+    if (Buffer.isBuffer(parsedBody)) {
+      if (parsedBody.length > maxBytes) {
         throw new HttpError(
           413,
           'PAYLOAD_TOO_LARGE',
           `Request body exceeds maximum size of ${maxBytes} bytes.`,
         );
       }
-      return parseJsonObjectText(req.body);
+      return parseJsonObjectText(parsedBody.toString('utf8'));
     }
 
-    if (isPlainObject(req.body)) {
-      const serializedBytes = Buffer.byteLength(JSON.stringify(req.body), 'utf8');
+    if (typeof parsedBody === 'string') {
+      if (Buffer.byteLength(parsedBody, 'utf8') > maxBytes) {
+        throw new HttpError(
+          413,
+          'PAYLOAD_TOO_LARGE',
+          `Request body exceeds maximum size of ${maxBytes} bytes.`,
+        );
+      }
+      return parseJsonObjectText(parsedBody);
+    }
+
+    if (isPlainObject(parsedBody)) {
+      const serializedBytes = Buffer.byteLength(JSON.stringify(parsedBody), 'utf8');
       if (serializedBytes > maxBytes) {
         throw new HttpError(
           413,
@@ -125,7 +143,7 @@ export async function readJsonBody(req, { maxBytes }) {
           `Request body exceeds maximum size of ${maxBytes} bytes.`,
         );
       }
-      return req.body;
+      return parsedBody;
     }
 
     throw new HttpError(400, 'INVALID_INPUT', 'Request body must be a JSON object.');
