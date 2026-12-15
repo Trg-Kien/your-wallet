@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "599061618419",
+    "project_id": "your-wallet-tgkien",
+    "storage_bucket": "your-wallet-tgkien.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599061618419:android:2d2673a3a7b23545fd6186",
+        "android_client_info": {
+          "package_name": "com.example.chi_tieu"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "599061618419-0e7b4qo0hu4ugabgbmv97drdavga654c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.chi_tieu",
+            "certificate_hash": "eb0d8911242f4de420594ae3ed4bb5c662f2c25c"
+          }
+        },
+        {
+          "client_id": "599061618419-bkalvrmeo6du9sk3321118ueidees4oh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYPEhUxpA-MQyuFkZDTJZVtpwA8wa12tI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "599061618419-bkalvrmeo6du9sk3321118ueidees4oh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

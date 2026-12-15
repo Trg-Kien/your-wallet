@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validOptionalUserId(userId) {
+      return !('userId' in request.resource.data)
+        || request.resource.data.userId == userId;
+    }
+
+    function validPositiveAmount() {
+      return !('amount' in request.resource.data)
+        || (request.resource.data.amount is number && request.resource.data.amount > 0);
+    }
+
+    function validType() {
+      return !('type' in request.resource.data)
+        || request.resource.data.type in ['income', 'expense'];
+    }
+
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && (!('id' in request.resource.data) || request.resource.data.id == userId);
+
+      match /wallets/{walletId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId);
+      }
+
+      match /categories/{categoryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId)
+          && validType();
+      }
+
+      match /transactions/{transactionId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId)
+          && validPositiveAmount()
+          && validType();
+      }
+
+      match /budgets/{budgetId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId)
+          && validPositiveAmount();
+      }
+
+      match /monthly_budget_totals/{monthId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId)
+          && validPositiveAmount();
+      }
+
+      match /notifications/{notificationId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId);
+      }
+
+      match /metadata/{docId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validOptionalUserId(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

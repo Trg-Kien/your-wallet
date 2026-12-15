@@ -1,0 +1,930 @@
+% ==============================================================================
+% BÁO CÁO ĐỒ ÁN CUỐI KỲ - TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH
+% Đề tài: Xây dựng ứng dụng quản lý chi tiêu cá nhân Your Wallet (Flutter & Firebase)
+% Biên dịch tốt nhất bằng: pdfLaTeX (Overleaf / TeX Live)
+% ==============================================================================
+\documentclass[12pt,a4paper]{report}
+
+% --- Gói ngôn ngữ & Font chữ Times New Roman 13pt chuẩn UTH ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{mathptmx} % Font Times New Roman
+
+% --- Căn lề chuẩn UTH: Trái 3.5cm, Phải 2cm, Trên 3.5cm, Dưới 3cm ---
+\usepackage[a4paper,left=3.5cm,right=2cm,top=3.5cm,bottom=3cm]{geometry}
+
+% --- Giãn dòng 1.5 lines, không giãn đoạn ---
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1cm}
+
+% --- Các gói hỗ trợ bảng, hình ảnh, khung bìa, code, sơ đồ TikZ, liên kết ---
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{float}
+\usepackage[labelfont=bf,labelsep=colon]{caption}
+\usepackage[hidelinks]{hyperref}
+
+% --- Chống tràn lề phải với định danh code dài và căn trái cột tabularx ---
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% --- Đảm bảo tiêu đề Tài liệu tham khảo in hoa chuẩn UTH ---
+\addto\captionsvietnamese{\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}}
+
+% --- Định dạng Tiêu đề Chương / Mục theo chuẩn UTH ---
+\titleformat{\chapter}[block]
+  {\normalfont\fontsize{14}{17}\bfseries\centering}
+  {CHƯƠNG \thechapter.\ }{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{13}{16}\bfseries}
+  {\thesection.\ }{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\itshape}
+  {\thesubsection.\ }{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{13}{16}\itshape}
+  {\thesubsubsection.\ }{0pt}{}
+
+% --- Cấu hình số trang ở giữa, phía dưới ---
+\pagestyle{plain}
+
+% --- Cấu hình hiển thị code ---
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{orange!60!black},
+  showstringspaces=false
+}
+
+% --- Tiện ích khung bìa hoa văn căn theo lề chuẩn (trái 3.5cm, phải 2cm, trên 3.5cm, dưới 3cm) ---
+\newcommand{\drawcoverborder}{%
+  \IfFileExists{cover_border.jpg}{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[inner sep=0pt] at ([xshift=0.75cm, yshift=-0.25cm]current page.center) {%
+        \includegraphics[width=17.4cm, height=25.4cm]{cover_border.jpg}%
+      };
+    \end{tikzpicture}%
+  }{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \draw[line width=2pt, color=blue!50!black]
+        ([xshift=2.55cm,yshift=-2.4cm]current page.north west)
+        rectangle
+        ([xshift=-1.05cm,yshift=1.9cm]current page.south east);
+      \draw[line width=0.6pt, color=blue!50!black]
+        ([xshift=2.7cm,yshift=-2.55cm]current page.north west)
+        rectangle
+        ([xshift=-1.2cm,yshift=2.05cm]current page.south east);
+    \end{tikzpicture}%
+  }%
+}
+
+\begin{document}
+
+% --- Logo UTH nằm ngang chuẩn mẫu (tự động dùng logo_uth.png nếu có) ---
+\newcommand{\uthlogo}{%
+  \IfFileExists{logo_uth.png}{%
+    \includegraphics[width=7.5cm]{logo_uth.png}%
+  }{%
+    \begin{tikzpicture}[baseline=(uth.center)]
+      \node[inner sep=0pt, anchor=west] (uth) at (0,0)
+        {\fontsize{42}{44}\selectfont\bfseries\color{teal!85!black} UTH};
+      \node[inner sep=0pt, anchor=west, align=left] at ([xshift=0.22cm]uth.east)
+        {\fontsize{11}{14}\selectfont\sffamily\bfseries\color{red!80!black}%
+          UNIVERSITY\\OF TRANSPORT\\HOCHIMINH CITY};
+    \end{tikzpicture}%
+  }%
+}
+
+% ==============================================================================
+% TRANG BÌA CHÍNH (THEO FORMAT MẪU AURALFLOW)
+% ==============================================================================
+\begin{titlepage}
+  \drawcoverborder
+  \centering
+  {\fontsize{13}{16}\selectfont\bfseries
+    TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\\
+    VIỆN CÔNG NGHỆ THÔNG TIN VÀ ĐIỆN, ĐIỆN TỬ\par}
+  \vspace{0.35cm}
+  \rule{5.5cm}{0.6pt}
+  \vspace{0.9cm}
+
+  \uthlogo\par
+
+  \vspace{1.2cm}
+  {\fontsize{15}{19}\selectfont\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
+  \vspace{0.8cm}
+  {\fontsize{17}{23}\selectfont\bfseries
+    XÂY DỰNG ỨNG DỤNG QUẢN LÝ CHI TIÊU CÁ NHÂN\\
+    YOUR WALLET TRÊN NỀN TẢNG FLUTTER VÀ FIREBASE\par}
+
+  \vspace{1.2cm}
+  {\fontsize{14}{20}\selectfont
+    NGÀNH: CÔNG NGHỆ THÔNG TIN\\
+    CHUYÊN NGÀNH: CÔNG NGHỆ THÔNG TIN\par}
+
+  \vspace{1.4cm}
+  {\fontsize{12}{15}\selectfont
+  \begin{flushleft}
+    \hspace{0.1cm}
+    \begin{tabular}{@{}l@{\hspace{1.8cm}}l@{}}
+      \textbf{GIẢNG VIÊN HƯỚNG DẪN} & \textbf{SINH VIÊN THỰC HIỆN} \\[0.35cm]
+      \textbf{\textit{ThS. Trương Quang Tuấn}} &
+      \textbf{Bùi Châu Gia Bảo; MSSV: \textit{054206001360}} \\[0.15cm]
+      & \textbf{Huỳnh Minh Thông; MSSV: \textit{089206006947}} \\[0.15cm]
+      & \textbf{Nguyễn Tấn Đạt; MSSV: \textit{052206000886}} \\
+    \end{tabular}
+  \end{flushleft}\par}
+
+  \vfill
+  {\fontsize{13}{16}\selectfont\itshape TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{titlepage}
+
+% ==============================================================================
+% TRANG BÌA PHỤ (KHÔNG KHUNG VIỀN THEO FORMAT MẪU AURALFLOW)
+% ==============================================================================
+\begin{titlepage}
+  \centering
+  {\fontsize{13}{16}\selectfont\bfseries
+    TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH\\
+    VIỆN CÔNG NGHỆ THÔNG TIN VÀ ĐIỆN, ĐIỆN TỬ\par}
+  \vspace{0.35cm}
+  \rule{5.5cm}{0.6pt}
+  \vspace{0.9cm}
+
+  \uthlogo\par
+
+  \vspace{1.0cm}
+  {\fontsize{14}{19}\selectfont\bfseries
+    BÙI CHÂU GIA BẢO\\
+    HUỲNH MINH THÔNG\\
+    NGUYỄN TẤN ĐẠT\par}
+  \vspace{1.0cm}
+
+  {\fontsize{17}{23}\selectfont\bfseries
+    XÂY DỰNG ỨNG DỤNG QUẢN LÝ CHI TIÊU CÁ NHÂN\\
+    YOUR WALLET TRÊN NỀN TẢNG FLUTTER VÀ FIREBASE\par}
+
+  \vspace{1.0cm}
+  {\fontsize{14}{20}\selectfont
+    NGÀNH: CÔNG NGHỆ THÔNG TIN\\
+    CHUYÊN NGÀNH: CÔNG NGHỆ THÔNG TIN\par}
+
+  \vspace{1.1cm}
+  {\fontsize{14}{18}\selectfont\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
+  \vspace{0.7cm}
+  {\fontsize{14}{19}\selectfont
+    \textbf{GIẢNG VIÊN HƯỚNG DẪN:}\\
+    \textit{ThS. Trương Quang Tuấn}\par}
+
+  \vfill
+  {\fontsize{13}{16}\selectfont\itshape TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+\end{titlepage}
+
+% ==============================================================================
+% PHẦN ĐẦU (ĐÁNH SỐ LA MÃ)
+% ==============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- LỜI CAM ĐOAN ---
+\chapter*{LỜI CAM ĐOAN}
+\addcontentsline{toc}{chapter}{LỜI CAM ĐOAN}
+
+Chúng tôi xin cam đoan đề tài \textit{``Xây dựng ứng dụng quản lý chi tiêu cá nhân Your Wallet trên nền tảng Flutter và Firebase''} là công trình nghiên cứu và phát triển độc lập của nhóm chúng tôi dưới sự hướng dẫn của Giảng viên hướng dẫn.
+
+Các số liệu, mã nguồn, kết quả thử nghiệm và minh chứng nêu trong báo cáo đồ án là trung thực, khách quan và chưa từng được công bố trong bất kỳ công trình nào khác. Mọi tài liệu tham khảo và công cụ hỗ trợ (bao gồm thư viện mã nguồn mở và công cụ trí tuệ nhân tạo) đều được trích dẫn, ghi nhận rõ ràng và minh bạch.
+
+Chúng tôi xin chịu hoàn toàn trách nhiệm trước Giảng viên hướng dẫn và Nhà trường về tính trung thực của đề tài này.
+
+\vspace{1cm}
+\begin{flushright}
+  \textit{TP. Hồ Chí Minh, ngày \dots\ tháng 12 năm 2026}\\
+  \textbf{Nhóm sinh viên thực hiện}
+\end{flushright}
+\vspace{0.5cm}
+\begin{center}
+  \begin{tabular}{@{}p{4.8cm}p{4.8cm}p{4.8cm}@{}}
+    \centering\textbf{Sinh viên 1} & \centering\textbf{Sinh viên 2} & \centering\textbf{Sinh viên 3} \tabularnewline
+    \centering\textit{(ký và ghi rõ họ tên)} & \centering\textit{(ký và ghi rõ họ tên)} & \centering\textit{(ký và ghi rõ họ tên)} \tabularnewline
+    \\[1.5cm]
+    \centering Bùi Châu Gia Bảo & \centering Huỳnh Minh Thông & \centering Nguyễn Tấn Đạt \tabularnewline
+  \end{tabular}
+\end{center}
+\clearpage
+
+% --- LỜI CẢM ƠN ---
+\chapter*{LỜI CẢM ƠN}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+
+Để hoàn thành đồ án môn học này, nhóm chúng tôi đã nhận được sự quan tâm, hướng dẫn và hỗ trợ quý báu từ nhiều cá nhân và tập thể. Chúng tôi xin bày tỏ lòng biết ơn sâu sắc tới:
+
+\begin{itemize}[leftmargin=1cm]
+  \item Thầy Trương Quang Tuấn Giảng viên hướng dẫn đã tận tình định hướng đề tài, góp ý về kiến trúc hệ thống, thiết kế giao diện và phương pháp trình bày báo cáo trong suốt quá trình thực hiện đồ án.
+  \item Ban lãnh đạo cùng quý Thầy/Cô Viện Công nghệ Thông tin và Điện, Điện tử -- Trường Đại học Giao thông vận tải TP. Hồ Chí Minh đã trang bị cho chúng tôi nền tảng kiến thức vững chắc về lập trình di động, cơ sở dữ liệu và kỹ nghệ phần mềm.
+  \item Gia đình và bạn bè đã luôn động viên, hỗ trợ và tham gia dùng thử ứng dụng để nhóm kịp thời hoàn thiện các tính năng thực tế.
+\end{itemize}
+
+Mặc dù nhóm đã nỗ lực hoàn thiện sản phẩm và báo cáo, song chắc chắn vẫn còn những thiếu sót nhất định. Nhóm rất mong nhận được ý kiến đóng góp của quý Thầy/Cô để đề tài ngày càng hoàn chỉnh hơn.
+
+\vspace{0.8cm}
+\begin{flushright}
+  Xin trân trọng cảm ơn!\\[0.4cm]
+  \textit{TP. Hồ Chí Minh, ngày \dots\ tháng 12 năm 2026}\\
+  \textbf{Nhóm sinh viên thực hiện}
+\end{flushright}
+\clearpage
+
+% --- MỤC LỤC ---
+\tableofcontents
+\clearpage
+
+% --- DANH SÁCH HÌNH ---
+\renewcommand{\listfigurename}{DANH SÁCH HÌNH}
+\listoffigures
+\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH}
+\clearpage
+
+% --- DANH MỤC BẢNG BIỂU ---
+\listoftables
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+\clearpage
+
+% --- DANH MỤC TỪ VIẾT TẮT ---
+\chapter*{DANH MỤC TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{DANH MỤC TỪ VIẾT TẮT}
+
+\begin{longtable}{|c|p{3.0cm}|p{10.0cm}|}
+  \hline
+  \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Giải nghĩa} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Giải nghĩa} \\
+  \hline
+  \endhead
+  1 & APK & Android Application Package -- Gói cài đặt ứng dụng Android \\ \hline
+  2 & BaaS & Backend as a Service -- Nền tảng dịch vụ hậu cần đám mây \\ \hline
+  3 & CRUD & Create -- Read -- Update -- Delete (Thao tác dữ liệu cơ bản) \\ \hline
+  4 & Firebase Auth & Firebase Authentication -- Dịch vụ xác thực người dùng của Google \\ \hline
+  5 & Firestore & Cloud Firestore -- Cơ sở dữ liệu NoSQL thời gian thực \\ \hline
+  6 & MVC / MVVM & Model--View--Controller / Model--View--ViewModel \\ \hline
+  7 & NoSQL & Not Only SQL -- Cơ sở dữ liệu phi quan hệ \\ \hline
+  8 & OTP & One-Time Password -- Mật khẩu dùng một lần qua SMS \\ \hline
+  9 & SDK & Software Development Kit -- Bộ công cụ phát triển phần mềm \\ \hline
+  10 & SHA-1 / SHA-256 & Secure Hash Algorithm -- Mã băm định danh khóa ký ứng dụng \\ \hline
+  11 & UI / UX & User Interface / User Experience -- Giao diện / Trải nghiệm người dùng \\ \hline
+  12 & VNĐ & Việt Nam Đồng -- Đơn vị tiền tệ sử dụng trong ứng dụng \\ \hline
+\end{longtable}
+\clearpage
+
+% ==============================================================================
+% PHẦN NỘI DUNG CHÍNH (ĐÁNH SỐ Ả RẬP)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+% MỞ ĐẦU (TRANG 01 & TRANG 02 THEO CẤU TRÚC YÊU CẦU)
+% ==============================================================================
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+
+\section*{1. Thông tin nhóm và phân công nhiệm vụ}
+\addcontentsline{toc}{section}{1. Thông tin nhóm và phân công nhiệm vụ}
+
+Dự án \textbf{Your Wallet} được thực hiện bởi nhóm 03 sinh viên với sự phân chia module rõ ràng trên hệ thống quản lý mã nguồn GitHub (\url{https://github.com/Baro-ctrl/BTL_Your_Wallet}):
+
+\begin{table}[H]
+  \caption{Bảng thông tin thành viên và phân công vai trò trong nhóm}
+  \label{tab:team_members}
+  \centering
+  \scriptsize
+  \begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{1.9cm}|L|>{\raggedright\arraybackslash}p{1.6cm}|}
+    \hline
+    \textbf{STT} & \textbf{Thành viên} & \textbf{Link Git cá nhân} & \textbf{Nhánh Git} & \textbf{Vai trò và nhiệm vụ chính} & \textbf{Ghi chú} \\
+    \hline
+    1 & Bùi Châu Gia Bảo & \href{https://github.com/Baro-ctrl}{\texttt{https://github.com/\allowbreak{}Baro-ctrl}} & \texttt{Gia-Bao} & Trưởng nhóm; quản lý repo chính, tích hợp mã nguồn; phát triển Đặt ngân sách (\texttt{SetBudgetScreen}), Thống kê (\texttt{StatisticScreen}), Tổng kết tháng (\texttt{MonthSummary\allowbreak{}Screen}), Thông báo (\texttt{Notification\allowbreak{}Screen}, \texttt{LocalNotification\allowbreak{}Service}), bộ icon/splash và hoàn thiện UI/UX (Light/Dark). & Ngân sách, Thống kê \& Tích hợp \\ \hline
+    2 & Huỳnh Minh Thông & \href{https://github.com/hmt22092024cn-creator}{\texttt{https://github.com/\allowbreak{}hmt22092024cn-\allowbreak{}creator}} & \texttt{Minh-Thong} & Phát triển Trang chủ (\texttt{HomeScreen}), Quản lý ví (\texttt{WalletsScreen}), Quản lý danh mục (\texttt{CategoriesScreen}), Lịch chi tiêu \& Chi tiết ngày (\texttt{CalendarScreen}, \texttt{DayDetail}), Lịch sử giao dịch (\texttt{TransactionList\allowbreak{}Screen}), Thêm/Chi tiết giao dịch và đồng bộ ảnh khoảnh khắc (\texttt{MomentImage\allowbreak{}Service}). & Core Finance \& Khoảnh khắc \\ \hline
+    3 & Nguyễn Tấn Đạt & \href{https://github.com/tandat-1107}{\texttt{https://github.com/\allowbreak{}tandat-1107}} & \texttt{Tan-Dat} & Khởi tạo khung \texttt{Models}/\allowbreak{}\texttt{Repositories}/\allowbreak{}\texttt{Providers} dùng chung; phát triển Xác thực (Email, Google Sign-In, Phone OTP, Quên/Đổi mật khẩu), Hồ sơ cá nhân (\texttt{ProfileScreen}, \texttt{EditProfileScreen}, \texttt{LogoutDialog}), Dark Mode (\texttt{ThemeController}, \texttt{YourWalletThemes}), \texttt{GoRouter} và \texttt{AppBottomNav}. & Auth, Hồ sơ \& Kiến trúc \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section*{2. Bối cảnh và lý do chọn đề tài}
+\addcontentsline{toc}{section}{2. Bối cảnh và lý do chọn đề tài}
+
+Việc theo dõi dòng tiền cá nhân (thu nhập, chi tiêu hằng ngày và phân bổ ngân sách cho ăn uống, di chuyển, mua sắm, du lịch) giúp người dùng kiểm soát kế hoạch tài chính. Tuy nhiên, sinh viên và người đi làm trẻ thường gặp các vấn đề sau khi quản lý chi tiêu:
+
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Ghi chép thủ công rời rạc:} Sử dụng sổ tay hoặc bảng tính Excel trên máy tính gây bất tiện khi cần nhập nhanh ngay tại thời điểm phát sinh chi tiêu.
+  \item \textbf{Khó kiểm soát nhiều nguồn tiền:} Tiền mặt, tài khoản ngân hàng và ví điện tử thường tách rời nhau, dẫn đến khó nắm bắt tổng số dư thực tế.
+  \item \textbf{Thiếu cảnh báo kịp thời:} Người dùng thường chỉ phát hiện chi tiêu vượt kế hoạch vào cuối tháng khi đã quá muộn để điều chỉnh.
+  \item \textbf{Thiếu tính trực quan và gắn kết cảm xúc:} Các ứng dụng ghi chép khô khan ít tạo động lực duy trì thói quen ghi chép mỗi ngày.
+\end{itemize}
+
+Từ các vấn đề trên, nhóm chọn đề tài \textbf{``Xây dựng ứng dụng quản lý chi tiêu cá nhân Your Wallet trên nền tảng Flutter và Firebase''}. Ứng dụng hỗ trợ ghi nhận giao dịch trên thiết bị di động, đồng bộ dữ liệu thời gian thực, cảnh báo ngân sách khi chạm ngưỡng và đính kèm ảnh \textit{Khoảnh khắc chi tiêu} cho từng giao dịch.
+
+\section*{3. Mục tiêu của đồ án}
+\addcontentsline{toc}{section}{3. Mục tiêu của đồ án}
+
+\textbf{Mục tiêu tổng quát:} Thiết kế và xây dựng ứng dụng di động quản lý tài chính cá nhân đa nền tảng bằng Flutter kết hợp dịch vụ đám mây Firebase, hỗ trợ hai chế độ giao diện Light Mode và Dark Mode cho nhu cầu theo dõi thu chi hằng ngày.
+
+\textbf{Mục tiêu cụ thể:}
+\begin{enumerate}[leftmargin=1cm]
+  \item Xây dựng hệ thống xác thực người dùng đa phương thức (Email/Mật khẩu, Google Sign-In, Số điện thoại OTP) và phân tách dữ liệu theo từng tài khoản trên Cloud Firestore.
+  \item Triển khai nghiệp vụ quản lý đa ví, danh mục thu/chi, ghi chép giao dịch nguyên tử (Atomic Transaction) để giữ tính nhất quán của số dư ví.
+  \item Xây dựng hệ thống thiết lập ngân sách theo tháng/danh mục kèm cơ chế cảnh báo tự động (ngưỡng 90\% và vượt hạn mức) và nhắc nhở ghi chép hằng ngày lúc 20:00 thông qua Local Notifications.
+  \item Tích hợp trực quan hóa dữ liệu qua Lịch chi tiêu, Biểu đồ thống kê, Tổng kết tháng và tính năng đính kèm \textit{Ảnh khoảnh khắc} cho từng giao dịch.
+\end{enumerate}
+
+\section*{4. Đối tượng và phạm vi nghiên cứu}
+\addcontentsline{toc}{section}{4. Đối tượng và phạm vi nghiên cứu}
+
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Đối tượng nghiên cứu:} Quy trình quản lý thu chi cá nhân; kiến trúc phát triển ứng dụng di động Flutter (Provider, GoRouter); mô hình cơ sở dữ liệu NoSQL thời gian thực Cloud Firestore, Firebase Authentication, Firebase Storage và hệ thống thông báo cục bộ trên Android.
+  \item \textbf{Phạm vi nội dung:} Tập trung vào quản lý tài chính cá nhân (giao dịch thu/chi, đa ví, danh mục, ngân sách tháng, thống kê, lịch chi tiêu, nhắc nhở). Chưa mở rộng sang liên kết API ngân hàng tự động (Open Banking) hay đầu tư chứng khoán.
+  \item \textbf{Phạm vi nền tảng:} Ứng dụng được thiết kế bằng Flutter (hỗ trợ đa nền tảng Android/iOS/Web), trong đó trọng tâm kiểm thử và đóng gói thực tế trên hệ điều hành \textbf{Android}.
+  \item \textbf{Phạm vi thời gian:} Thực hiện trong khuôn khổ học phần Lập trình thiết bị di động (Học kỳ năm 2026).
+\end{itemize}
+
+\section*{5. Phương pháp nghiên cứu}
+\addcontentsline{toc}{section}{5. Phương pháp nghiên cứu}
+
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Nghiên cứu tài liệu và khảo sát thực tế:} Tham khảo tài liệu chính thức của Flutter, Firebase~\cite{flutter_docs,firebase_docs} và khảo sát các ứng dụng quản lý chi tiêu phổ biến để xác định các luồng nghiệp vụ cần thiết.
+  \item \textbf{Thiết kế UI/UX trước khi lập trình:} Xây dựng hệ thống màn hình và luồng tương tác đồng bộ trên \textbf{Figma} trước khi hiện thực hóa bằng mã nguồn Dart/Flutter.
+  \item \textbf{Phát triển phân lớp kết hợp Git Workflow:} Phân tách rõ các lớp \texttt{Models}, \texttt{Repositories}, \texttt{Providers}, \texttt{Services}, \texttt{Screens}; mỗi thành viên phát triển trên nhánh riêng (\texttt{Gia-Bao}, \texttt{Minh-Thong}, \texttt{Tan-Dat}) và tích hợp về nhánh \texttt{main}.
+  \item \textbf{Kiểm thử tự động và thực nghiệm:} Sử dụng \texttt{flutter analyze}, viết Unit Test và Widget Test (\texttt{flutter test}) kết hợp kiểm thử trực tiếp trên trình giả lập Android Emulator.
+\end{itemize}
+
+\section*{6. Ý nghĩa thực tiễn và bố cục báo cáo}
+\addcontentsline{toc}{section}{6. Ý nghĩa thực tiễn và bố cục báo cáo}
+
+Về mặt thực tiễn, ứng dụng \textbf{Your Wallet} có thể đóng gói thành file APK để cài đặt và sử dụng trên thiết bị Android. Về mặt kỹ thuật, đồ án triển khai kiến trúc ứng dụng Flutter kết nối Firebase BaaS theo hướng thời gian thực, xử lý giao dịch nguyên tử và quản lý trạng thái bằng Provider.
+
+Báo cáo gồm phần Mở đầu, 3 chương nội dung chính, Kết luận và Tài liệu tham khảo:
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Trang 02 -- Tổng quan dự án (Project Overview):} Tóm tắt sản phẩm, tính năng cốt lõi, công nghệ và hướng dẫn khởi chạy.
+  \item \textbf{Chương 1. Cơ sở lý thuyết và công nghệ sử dụng:} Trình bày nền tảng Flutter, Dart, Provider, GoRouter và hệ sinh thái Firebase.
+  \item \textbf{Chương 2. Phân tích yêu cầu và thiết kế hệ thống:} Mô tả yêu cầu chức năng/phi chức năng, kiến trúc phân lớp, mô hình dữ liệu Firestore, Use Case, Sequence Diagram và đối chiếu thiết kế Figma.
+  \item \textbf{Chương 3. Triển khai, điểm mới sáng tạo và kiểm thử:} Chi tiết cài đặt các module, phân tích các điểm mới nổi bật, tỷ lệ ứng dụng AI và kết quả kiểm thử hệ thống.
+  \item \textbf{Kết luận và hướng phát triển:} Tổng kết kết quả đạt được, hạn chế và định hướng mở rộng.
+\end{itemize}
+
+\clearpage
+
+% ==============================================================================
+% TRANG 02: TỔNG QUAN DỰ ÁN (THEO BỐ CỤC MẪU PROJECT OVERVIEW)
+% ==============================================================================
+\chapter*{TỔNG QUAN DỰ ÁN (PROJECT OVERVIEW)}
+\addcontentsline{toc}{chapter}{TỔNG QUAN DỰ ÁN (PROJECT OVERVIEW)}
+
+\noindent\textbf{Project: Your Wallet -- Personal Finance \& Expense Tracking App}
+\vspace{0.2cm}
+\hrule
+\vspace{0.4cm}
+
+\noindent\textbf{1. Description (Mô tả tổng quan)}
+
+\textbf{Your Wallet} là ứng dụng di động quản lý tài chính cá nhân được xây dựng bằng \textbf{Flutter} và \textbf{Firebase}. Ứng dụng hỗ trợ ghi chép thu chi hằng ngày, quản lý nhiều ví tiền đồng thời, thiết lập hạn mức ngân sách theo danh mục/tháng, cảnh báo vượt ngưỡng chi tiêu, lưu ảnh khoảnh khắc giao dịch và xem thống kê theo thời gian thực.
+
+\vspace{0.3cm}
+\noindent\textbf{2. Key Features (Các tính năng cốt lõi)}
+\begin{itemize}[leftmargin=1cm, itemsep=2pt]
+  \item \textbf{Xác thực đa phương thức:} Đăng nhập/Đăng ký qua Email \& Mật khẩu, Google Sign-In, Số điện thoại OTP và khôi phục mật khẩu.
+  \item \textbf{Quản lý giao dịch nguyên tử:} Thêm, sửa, xóa giao dịch Thu/Chi kèm tự động cộng/trừ số dư ví qua Firestore Transaction.
+  \item \textbf{Khoảnh khắc chi tiêu:} Đính kèm ảnh chụp hóa đơn/món ăn với cơ chế tự động fallback lưu cục bộ khi Firebase Storage chưa kích hoạt.
+  \item \textbf{Quản lý Ví \& Danh mục:} Hỗ trợ đa loại ví (Tiền mặt, Ngân hàng, Ví điện tử, Ví khác), chỉnh sửa số dư trực tiếp và tùy biến danh mục.
+  \item \textbf{Ngân sách \& Cảnh báo 90\%:} Đặt mục tiêu chi tiêu tháng, tùy biến tên hiển thị cho danh mục \textit{Khác} theo từng tháng, xóa/sửa ngân sách và cảnh báo tự động qua Local Notifications.
+  \item \textbf{Lịch chi tiêu, Thống kê \& Tổng kết tháng:} Xem giao dịch theo ngày trên lịch, biểu đồ tròn/cột và đánh giá trạng thái ngân sách cuối tháng.
+  \item \textbf{Quét hóa đơn AI OCR \& Định dạng tiền tệ:} Sử dụng \texttt{firebase\_ai} (\texttt{gemini-3.5-flash-lite}) đọc ảnh hóa đơn để tự động điền số tiền, nội dung, ghi chú, ngày và danh mục; hỗ trợ nhập tiền định dạng \texttt{1.000.000 đ}.
+  \item \textbf{Light Mode \& Dark Mode:} Lưu tùy chọn giao diện theo từng tài khoản người dùng.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent\textbf{3. Technologies Used (Công nghệ sử dụng)}
+\begin{itemize}[leftmargin=1cm, itemsep=2pt]
+  \item \textbf{Frontend / Mobile:} Flutter 3.x, Dart (\texttt{\textasciicircum3.13.4}), Material 3, \texttt{provider}, \texttt{go\_router}.
+  \item \textbf{Backend / Cloud (BaaS) \& AI:} Firebase Authentication, Cloud Firestore, Firebase Storage, Firebase AI Logic (\texttt{firebase\_ai}), Firebase App Check (\texttt{firebase\_app\_check}).
+  \item \textbf{Tiện ích \& Giao diện:} \texttt{google\_sign\_in}, \texttt{pinput}, \texttt{image\_picker}, \texttt{flutter\_local\_notifications}, \texttt{timezone}, \texttt{shared\_preferences}, \texttt{intl}, \texttt{flutter\_launcher\_icons}.
+  \item \textbf{Kiểm thử:} \texttt{flutter\_test}, \texttt{flutter\_lints}.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent\textbf{4. Getting Started (Hướng dẫn chạy nhanh)}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/Baro-ctrl/BTL_Your_Wallet.git
+cd BTL_Your_Wallet
+flutter pub get
+flutter run
+\end{lstlisting}
+
+\vspace{0.2cm}
+\noindent\textbf{5. Future Enhancements (Định hướng nâng cấp)}
+\begin{itemize}[leftmargin=1cm, itemsep=2pt]
+  \item Xuất báo cáo thu chi định kỳ ra file CSV / PDF.
+  \item Giao dịch định kỳ tự động (tiền nhà, điện nước, dịch vụ hằng tháng).
+  \item Hỗ trợ đa tiền tệ và đồng bộ tỷ giá theo thời gian thực.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent\textbf{6. Links \& Trải nghiệm trực tiếp (Liên kết dự án)}
+
+\vspace{0.15cm}
+\noindent
+\begin{minipage}[c]{0.68\textwidth}
+  \begin{itemize}[leftmargin=0.7cm, itemsep=3pt]
+    \item \textbf{GitHub Repository:} \url{https://github.com/Baro-ctrl/BTL_Your_Wallet}
+    \item \textbf{Thiết kế Figma:} \href{https://www.figma.com/design/QEtNsFrLRx8mHoXft177r8}{Figma -- Your Wallet UI/UX} (\url{https://www.figma.com/design/QEtNsFrLRx8mHoXft177r8})
+    \item \textbf{Trải nghiệm Web (Android/iOS):} \url{https://your-wallet-f797a.web.app}
+  \end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.28\textwidth}
+  \centering
+  \includegraphics[width=2.6cm]{qr_your_wallet_web.png}\\[0.1cm]
+  {\footnotesize\textit{Quét QR để dùng thử}}
+\end{minipage}
+
+% ==============================================================================
+% CHƯƠNG 1. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+% ==============================================================================
+\chapter{CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG}
+
+\section{Tổng quan về bài toán quản lý chi tiêu cá nhân}
+Quản lý tài chính cá nhân là quá trình lập kế hoạch, ghi nhận và kiểm soát luồng tiền ra (chi tiêu) và luồng tiền vào (thu nhập) để cân đối thu chi. Khi người dùng sử dụng đồng thời tiền mặt, tài khoản ngân hàng và ví điện tử, dữ liệu giao dịch thường bị phân tán qua nhiều kênh.
+
+Ứng dụng quản lý chi tiêu cá nhân cần giải quyết ba vấn đề kỹ thuật sau:
+\begin{enumerate}[leftmargin=1cm]
+  \item \textbf{Tốc độ nhập liệu:} Giảm tối đa số bước thao tác để người dùng có thể ghi lại giao dịch trong vòng vài giây ngay khi vừa thanh toán.
+  \item \textbf{Tính nhất quán dữ liệu:} Mọi thao tác thêm, sửa hoặc xóa giao dịch phải cập nhật đồng bộ và chính xác số dư của từng ví tương ứng.
+  \item \textbf{Khả năng kiểm soát chủ động:} Cung cấp cái nhìn trực quan qua ngân sách, cảnh báo sớm khi sắp chạm ngưỡng giới hạn và báo cáo tổng kết theo thời gian.
+\end{enumerate}
+
+\section{Nền tảng phát triển đa nền tảng Flutter và ngôn ngữ Dart}
+\textbf{Flutter} là bộ công cụ phát triển giao diện người dùng (UI toolkit) mã nguồn mở do Google phát triển, cho phép xây dựng ứng dụng biên dịch gốc (natively compiled) cho di động (Android, iOS), Web và Desktop từ một cơ sở mã nguồn duy nhất~\cite{flutter_docs}, sử dụng ngôn ngữ lập trình \textbf{Dart} hướng đối tượng và an toàn kiểu (\textit{sound null safety})~\cite{dart_lang}.
+
+Nhóm chọn Flutter để phát triển ứng dụng vì các lý do kỹ thuật sau:
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Kiến trúc Widget khai báo (Declarative UI):} Toàn bộ giao diện được cấu thành từ cây Widget bất biến, giúp tách các thành phần tái sử dụng (như \texttt{FinanceCard}, \texttt{AppBottomNav}, \texttt{MomentImage}) gọn và đồng nhất.
+  \item \textbf{Hiệu năng và Hot Reload / Hot Restart:} Engine đồ họa Skia/Impeller giữ tốc độ khung hình ở mức 60--120 FPS, còn Hot Reload và Hot Restart giúp rút ngắn thời gian chỉnh sửa giao diện.
+  \item \textbf{Hệ sinh thái Material 3:} Hỗ trợ đầy đủ \texttt{ColorScheme} và \texttt{ThemeData}, giúp chuyển đổi giữa giao diện Sáng (Light Mode) và Tối (Dark Mode) trong \texttt{YourWalletThemes}.
+\end{itemize}
+
+\section{Quản lý trạng thái với Provider và điều hướng với GoRouter}
+\subsection{Quản lý trạng thái bằng Provider}
+Trong Flutter, \textbf{Provider} là giải pháp quản lý trạng thái được khuyến nghị nhờ tính đơn giản, tách biệt rõ logic nghiệp vụ khỏi cây giao diện và tích hợp tự nhiên với \texttt{ChangeNotifier}~\cite{provider_pkg}. Trong \textbf{Your Wallet}, nhóm sử dụng \texttt{MultiProvider} tại tệp \texttt{main.dart} để cung cấp các provider toàn cục (như \texttt{Transaction\allowbreak{}Provider}, \texttt{Expense\allowbreak{}Provider}) kết hợp cùng \texttt{StreamBuilder} lắng nghe trực tiếp dữ liệu thời gian thực từ Cloud Firestore.
+
+\subsection{Điều hướng khai báo với GoRouter}
+\textbf{GoRouter} cung cấp cơ chế định tuyến dựa trên URL (\textit{path-based routing}), hỗ trợ truyền tham số động (như \texttt{/transaction-detail/:id}), tham số đối tượng (\texttt{extra}) và đặc biệt là cơ chế \texttt{redirect} kết hợp \texttt{refreshListenable}~\cite{gorouter_pkg}. Nhờ lớp \texttt{AuthRouter\allowbreak{}Notifier} lắng nghe \texttt{FirebaseAuth.\allowbreak{}instance.\allowbreak{}authState\allowbreak{}Changes()}, ứng dụng tự động bảo vệ toàn bộ các màn hình riêng tư và điều hướng người dùng phù hợp ngay khi trạng thái đăng nhập thay đổi.
+
+\section{Hệ sinh thái Firebase (BaaS)}
+Nhóm sử dụng \textbf{Firebase} (Backend-as-a-Service của Google) để xử lý xác thực, lưu trữ dữ liệu và đồng bộ thời gian thực mà không cần tự xây dựng máy chủ backend~\cite{firebase_docs}.
+
+\begin{table}[H]
+  \caption{Các dịch vụ Firebase sử dụng trong ứng dụng Your Wallet}
+  \label{tab:firebase_services}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|L|}
+    \hline
+    \textbf{Dịch vụ Firebase} & \textbf{Vai trò trong hệ thống} \\
+    \hline
+    Firebase Authentication & Quản lý định danh người dùng qua Email/Password, Google Sign-In và Phone OTP; cung cấp \texttt{uid} làm khóa phân tách dữ liệu. \\ \hline
+    Cloud Firestore & Cơ sở dữ liệu NoSQL dạng document/collection lưu trữ ví, danh mục, giao dịch, ngân sách, thông báo; hỗ trợ \texttt{runTransaction} và đồng bộ thời gian thực qua \texttt{snapshots()}. \\ \hline
+    Firebase Storage & Lưu trữ ảnh khoảnh khắc giao dịch theo đường dẫn \texttt{users/\{uid\}/transactions/\{txId\}/...} và bảo vệ quyền truy cập qua \texttt{storage.rules}. \\ \hline
+    Firebase AI Logic \& App Check & Phân tích ảnh hóa đơn (\texttt{ReceiptOcrService}) bằng model \texttt{gemini-3.5-flash-lite} qua \texttt{firebase\_ai} và xác thực ứng dụng qua \texttt{firebase\_app\_check}. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Các công nghệ và thư viện bổ trợ}
+Ứng dụng sử dụng thêm các thư viện Dart/Flutter sau cho từng nhóm chức năng:
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{\texttt{flutter\_local\_notifications}, \texttt{timezone}, \texttt{flutter\_timezone}:} Lập lịch thông báo nhắc nhở ghi giao dịch hằng ngày lúc 20:00 theo đúng múi giờ địa phương và phát thông báo tức thời khi chi tiêu chạm ngưỡng 90\% hoặc vượt ngân sách~\cite{local_notif}.
+  \item \textbf{\texttt{image\_picker}, \texttt{path\_provider}, \texttt{path}:} Chụp ảnh mới từ Camera hoặc chọn ảnh từ Thư viện và lưu trữ an toàn trong thư mục ứng dụng.
+  \item \textbf{\texttt{shared\_preferences}:} Lưu trữ tùy chọn cá nhân trên thiết bị như trạng thái Dark Mode theo từng \texttt{uid} và cài đặt nhắc nhở.
+  \item \textbf{\texttt{pinput}, \texttt{intl}, \texttt{flutter\_launcher\_icons}:} Giao diện nhập mã OTP 6 chữ số, định dạng tiền tệ/ngày tháng và sinh bộ icon thích ứng (Adaptive Icons) cho Android và iOS.
+\end{itemize}
+\textit{Lưu ý:} Trong kế hoạch ban đầu nhóm dự kiến sử dụng thêm \texttt{fl\_chart} và \texttt{table\_calendar}, tuy nhiên ở phiên bản hoàn thiện nhóm đã tự xây dựng biểu đồ thống kê và lưới lịch chi tiêu bằng Flutter Widget/\texttt{CustomPainter} để giảm phụ thuộc bên thứ ba, dễ đồng bộ với Light/Dark Mode và gắn trực tiếp ảnh khoảnh khắc lên từng ô ngày.
+
+% ==============================================================================
+% CHƯƠNG 2. PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG
+% ==============================================================================
+\chapter{PHÂN TÍCH YÊU CẦU VÀ THIẾT KẾ HỆ THỐNG}
+
+\section{Phân tích yêu cầu hệ thống}
+\subsection{Yêu cầu chức năng}
+Hệ thống \textbf{Your Wallet} được thiết kế đáp ứng 06 nhóm yêu cầu chức năng chính:
+\begin{enumerate}[leftmargin=1cm]
+  \item \textbf{Quản lý tài khoản và bảo mật:} Đăng ký, đăng nhập (Email, Google, SĐT OTP), quên/đặt lại mật khẩu, chỉnh sửa hồ sơ cá nhân, thống kê số giao dịch, số ảnh đính kèm và chuỗi ngày ghi chép liên tiếp.
+  \item \textbf{Quản lý ví tiền:} Thêm, sửa tên/loại ví/số dư, đặt ví mặc định, xóa ví và tự động tổng hợp số dư toàn hệ thống.
+  \item \textbf{Quản lý danh mục:} Khởi tạo bộ danh mục mặc định khi người dùng mới đăng nhập; hỗ trợ thêm, chỉnh sửa và xóa danh mục tùy chỉnh.
+  \item \textbf{Quản lý giao dịch và khoảnh khắc:} Ghi nhận giao dịch Thu/Chi, cập nhật số dư ví nguyên tử, đính kèm ảnh khoảnh khắc, xem chi tiết/chỉnh sửa/xóa giao dịch và lọc lịch sử theo tháng, loại, danh mục.
+  \item \textbf{Quản lý ngân sách và cảnh báo:} Đặt mục tiêu tổng chi tiêu tháng, đặt hạn mức từng danh mục, tùy biến tên nhãn cho danh mục \textit{Khác} theo từng tháng, sửa/xóa ngân sách và cảnh báo ngưỡng 90\% / vượt hạn mức.
+  \item \textbf{Thống kê, Lịch và Giao diện:} Trực quan hóa theo lịch tháng, biểu đồ tròn/cột, tổng kết tháng và chuyển đổi Light/Dark Mode.
+\end{enumerate}
+
+\subsection{Yêu cầu phi chức năng}
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Tính nhất quán dữ liệu:} Không để xảy ra sai lệch giữa lịch sử giao dịch và số dư ví nhờ sử dụng \texttt{Firestore.runTransaction}.
+  \item \textbf{Độ tin cậy và khả năng chịu lỗi:} Khi chưa kích hoạt Firebase Storage hoặc mất kết nối Storage, ứng dụng tự động lưu ảnh khoảnh khắc cục bộ để không làm gián đoạn thao tác lưu giao dịch của người dùng.
+  \item \textbf{Tính bảo mật:} Mọi dữ liệu trên Firestore đều gắn với \texttt{userId} và lồng dưới nhánh \texttt{users/\{uid\}/...}; các route riêng tư được kiểm tra xác thực bởi \texttt{AppRouter}.
+  \item \textbf{Trải nghiệm người dùng:} Giao diện tối giản, nhất quán màu sắc giữa chế độ Sáng (\texttt{\#EAF3FF}) và chế độ Tối (\texttt{\#111827}), độ tương phản chữ rõ ràng trên mọi thành phần.
+\end{itemize}
+
+\section{Kiến trúc tổng thể hệ thống}
+Ứng dụng được tổ chức theo kiến trúc phân lớp trên nền tảng Flutter và kết nối trực tiếp với Firebase:
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    box/.style={rectangle, rounded corners=6pt, draw=blue!60!black, fill=blue!6, text width=5.6cm, minimum height=1.2cm, align=center, font=\footnotesize},
+    service/.style={rectangle, rounded corners=6pt, draw=teal!60!black, fill=teal!6, text width=5.6cm, minimum height=1.2cm, align=center, font=\footnotesize},
+    cloud/.style={rectangle, rounded corners=6pt, draw=orange!70!black, fill=orange!10, text width=5.6cm, minimum height=1.2cm, align=center, font=\footnotesize},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, color=black!75}
+  ]
+    % Tầng Presentation
+    \node[box] (ui) {\textbf{Presentation Layer}\\Screens (23 màn hình)\\Widgets (\texttt{FinanceCard}, \texttt{AppBottomNav})\\GoRouter (\texttt{AppRouter})};
+    % Tầng State & Logic
+    \node[box, below=of ui] (prov) {\textbf{State Management}\\Providers (\texttt{TransactionProvider}, \texttt{ExpenseProvider}, ...)};
+    % Tầng Data & Service
+    \node[service, below left=1.0cm and -2.2cm of prov] (repo) {\textbf{Repositories}\\ \texttt{TransactionRepository}\\ \texttt{WalletRepository}, \texttt{BudgetRepository}...};
+    \node[service, below right=1.0cm and -2.2cm of prov] (srv) {\textbf{Services \& Local}\\ \texttt{AuthService}, \texttt{PhoneOtpService}\\ \texttt{LocalNotificationService}, \texttt{MomentImageService}, \texttt{ThemeController}};
+    % Tầng Hạ tầng
+    \node[cloud, below=1.0cm of repo] (fb) {\textbf{Firebase Cloud (BaaS)}\\Firebase Auth\\Cloud Firestore\\Firebase Storage};
+    \node[cloud, below=1.0cm of srv] (local) {\textbf{Device Local Storage}\\SharedPreferences\\Local File System (Ảnh)\\Android Notification Channel};
+
+    \draw[arrow] (ui) -- (prov);
+    \draw[arrow] (prov) -- (repo);
+    \draw[arrow] (ui.east) -| (srv.north);
+    \draw[arrow] (repo) -- (fb);
+    \draw[arrow] (srv) -- (fb);
+    \draw[arrow] (srv) -- (local);
+  \end{tikzpicture}%
+  }
+  \caption{Sơ đồ kiến trúc tổng thể hệ thống ứng dụng Your Wallet}
+  \label{fig:architecture}
+\end{figure}
+
+Trong kiến trúc tại Hình~\ref{fig:architecture}, tầng \textbf{Presentation} chỉ hiển thị giao diện và tiếp nhận tương tác người dùng. Các nghiệp vụ ghi dữ liệu (như tạo giao dịch và cập nhật số dư ví) được điều phối qua \textbf{Provider} và \textbf{Repository} xuống Cloud Firestore, còn các tác vụ hệ thống (xác thực, OTP, thông báo, theme, ảnh) được tách riêng trong tầng \textbf{Services}.
+
+\section{Thiết kế cơ sở dữ liệu (Cloud Firestore)}
+Dữ liệu của mỗi người dùng được lưu tách biệt theo nhánh tài liệu \texttt{users/\{uid\}} trên Cloud Firestore để thuận tiện truy vấn và phân quyền truy cập:
+
+\begin{table}[H]
+  \caption{Đặc tả cấu trúc các Collection trên Cloud Firestore}
+  \label{tab:firestore_schema}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.5cm}|L|}
+    \hline
+    \textbf{Collection / Đường dẫn} & \textbf{Các trường chính} & \textbf{Mục đích sử dụng} \\
+    \hline
+    \texttt{users/\{uid\}} & \texttt{id}, \texttt{name}, \texttt{email}, \texttt{photoUrl}, \texttt{dailyReminder\allowbreak{}Enabled} & Lưu thông tin hồ sơ người dùng và tùy chọn nhắc nhở. \\ \hline
+    \texttt{users/\{uid\}/\allowbreak{}wallets} & \texttt{id}, \texttt{userId}, \texttt{name}, \texttt{type}, \texttt{balance}, \texttt{isDefault}, \texttt{createdAt} & Lưu danh sách ví và số dư hiện tại của từng ví. \\ \hline
+    \texttt{users/\{uid\}/\allowbreak{}categories} & \texttt{id}, \texttt{userId}, \texttt{name}, \texttt{type}, \texttt{icon}, \texttt{color}, \texttt{isDefault} & Lưu danh mục Thu/Chi mặc định và danh mục người dùng tự tạo. \\ \hline
+    \texttt{users/\{uid\}/\allowbreak{}transactions} & \texttt{id}, \texttt{userId}, \texttt{type}, \texttt{amount}, \texttt{categoryId}, \texttt{categoryName}, \texttt{walletId}, \texttt{title}, \texttt{note}, \texttt{date}, \texttt{imagePath} & Lưu lịch sử giao dịch thu/chi và đường dẫn ảnh khoảnh khắc. \\ \hline
+    \texttt{users/\{uid\}/\allowbreak{}budgets} & \texttt{id} (\texttt{cat\_YYYY\_MM}), \texttt{name}, \texttt{categoryId}, \texttt{amount}, \texttt{month}, \texttt{year} & Lưu hạn mức chi tiêu theo danh mục và tháng; hỗ trợ tên tùy chỉnh cho mục \textit{Khác}. \\ \hline
+    \texttt{monthly\_budget\_\allowbreak{}totals} & \texttt{id} (\texttt{YYYY\_MM}), \texttt{amount}, \texttt{notifyAt90} & Lưu mục tiêu tổng chi tiêu tháng và cờ bật cảnh báo 90\%. \\ \hline
+    \texttt{users/\{uid\}/\allowbreak{}notifications} & \texttt{id}, \texttt{title}, \texttt{message}, \texttt{type}, \texttt{isRead}, \texttt{budgetId}, \texttt{createdAt} & Lưu lịch sử thông báo cảnh báo ngân sách. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Sơ đồ Use Case tổng quan}
+Hệ thống xác định tác nhân chính là \textbf{Người dùng (User)} đã xác thực tài khoản và các dịch vụ ngoài gồm \textbf{Firebase Services} và \textbf{Hệ thống thông báo Android}:
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    actor/.style={rectangle, rounded corners=4pt, draw=black, fill=gray!12, minimum width=2.8cm, minimum height=1.0cm, align=center, font=\small\bfseries},
+    uc/.style={ellipse, draw=blue!65!black, fill=blue!5, text width=4.1cm, minimum height=1.2cm, align=center, font=\footnotesize},
+    line/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[actor] (user) at (-0.8, 0) {Người dùng\\(User)};
+
+    \node[uc] (uc1) at (6.0, 5.5) {Đăng nhập / Đăng ký\\(Email, Google, OTP)};
+    \node[uc] (uc2) at (6.0, 3.3) {Quản lý Ví \& Danh mục};
+    \node[uc] (uc4) at (6.0, 1.1) {Đặt Ngân sách \& Cảnh báo};
+    \node[uc] (uc3) at (6.0, -1.1) {Thêm / Sửa / Xóa Giao dịch\\\& Ảnh khoảnh khắc};
+    \node[uc] (uc5) at (6.0, -3.3) {Xem Lịch, Thống kê\\\& Tổng kết tháng};
+    \node[uc] (uc6) at (6.0, -5.5) {Cài đặt Dark Mode\\\& Nhắc nhở hằng ngày};
+
+    \node[actor] (fb) at (12.8, 2.2) {Firebase\\(Auth/Firestore/Storage)};
+    \node[actor] (notif) at (12.8, -2.8) {Local Notification\\Service};
+
+    \draw[line] (user) -- (uc1.west);
+    \draw[line] (user) -- (uc2.west);
+    \draw[line] (user) -- (uc4.west);
+    \draw[line] (user) -- (uc3.west);
+    \draw[line] (user) -- (uc5.west);
+    \draw[line] (user) -- (uc6.west);
+
+    \draw[line, dashed] (uc1.east) -- (fb.north west);
+    \draw[line, dashed] (uc2.east) -- (fb.west);
+    \draw[line, dashed] (uc4.east) -- (fb.south west);
+    \draw[line, dashed] (uc3.north east) -- (fb.south);
+    \draw[line, dashed] (uc3.south east) -- (notif.north west);
+    \draw[line, dashed] (uc6.east) -- (notif.south west);
+  \end{tikzpicture}%
+  }
+  \caption{Sơ đồ Use Case tổng quan của ứng dụng Your Wallet}
+  \label{fig:usecase}
+\end{figure}
+
+\section{Luồng nghiệp vụ tiêu biểu nhất (Sequence Diagram)}
+Luồng nghiệp vụ trọng tâm của ứng dụng là \textbf{Thêm giao dịch chi tiêu kèm ảnh khoảnh khắc, cập nhật số dư ví nguyên tử và kiểm tra cảnh báo ngân sách} (Hình~\ref{fig:sequence}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.6cm,
+    lifeline/.style={rectangle, draw=blue!60!black, fill=blue!8, rounded corners=3pt, minimum width=2.3cm, text width=2.6cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries},
+    msg/.style={-{Stealth[length=2mm]}, thick},
+    ret/.style={-{Stealth[length=2mm]}, dashed, thick, color=black!65}
+  ]
+    % Lifelines
+    \node[lifeline] (u) at (0, 0) {User};
+    \node[lifeline] (ui) at (3.3, 0) {AddExpense\\Screen};
+    \node[lifeline] (img) at (6.7, 0) {MomentImage\\Service};
+    \node[lifeline] (fs) at (10.3, 0) {Transaction\\Provider \& Firestore};
+    \node[lifeline] (nt) at (13.9, 0) {LocalNotification\\Service};
+
+    % Vertical lines
+    \draw[gray, dashed] (u.south) -- (0, -7.8);
+    \draw[gray, dashed] (ui.south) -- (3.3, -7.8);
+    \draw[gray, dashed] (img.south) -- (6.7, -7.8);
+    \draw[gray, dashed] (fs.south) -- (10.3, -7.8);
+    \draw[gray, dashed] (nt.south) -- (13.9, -7.8);
+
+    % Messages
+    \draw[msg] (0, -1.0) -- node[above, font=\scriptsize] {1. Nhập tiền, ví, ảnh} (3.3, -1.0);
+    \draw[msg] (3.3, -1.8) -- node[above, font=\scriptsize] {2. upload(localPath)} (6.7, -1.8);
+    \draw[ret] (6.7, -2.5) -- node[above, font=\scriptsize] {3. URL hoặc fallback localPath} (3.3, -2.5);
+    \draw[msg] (3.3, -3.4) -- node[above, font=\scriptsize] {4. runTransaction: lưu GD + trừ ví} (10.3, -3.4);
+    \draw[ret] (10.3, -4.2) -- node[above, font=\scriptsize] {5. Commit thành công} (3.3, -4.2);
+    \draw[msg] (3.3, -5.1) -- node[above, font=\scriptsize] {6. Đọc budgets \& tổng chi tháng} (10.3, -5.1);
+    \draw[ret] (10.3, -5.8) -- node[above, font=\scriptsize] {7. Đạt >= 90\% hoặc vượt 100\%} (3.3, -5.8);
+    \draw[msg] (3.3, -6.6) -- node[above, font=\scriptsize] {8. showBudgetWarning()} (13.9, -6.6);
+    \draw[ret] (3.3, -7.4) -- node[above, font=\scriptsize] {9. Thông báo thành công \& về Home} (0, -7.4);
+  \end{tikzpicture}%
+  }
+  \caption{Biểu đồ tuần tự luồng Thêm giao dịch và Cảnh báo ngân sách}
+  \label{fig:sequence}
+\end{figure}
+
+\section{Thiết kế giao diện người dùng và đối chiếu với Figma}
+Giao diện của \textbf{Your Wallet} sử dụng các thẻ bo tròn (\texttt{FinanceCard}), bảng màu gồm Xanh dương chủ đạo (\texttt{\#4DA3FF}), Xanh thu nhập (\texttt{\#16A34A}), Đỏ chi tiêu (\texttt{\#DC2626}) và thanh điều hướng dưới cùng gồm 5 nút (\texttt{AppBottomNav}).
+
+\begin{table}[H]
+  \caption{So sánh thiết kế ban đầu trên Figma và sản phẩm thực tế}
+  \label{tab:figma_vs_actual}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.7cm}|L|L|}
+    \hline
+    \textbf{Hạng mục} & \textbf{Thiết kế trên Figma} & \textbf{Sản phẩm thực tế đã triển khai} \\
+    \hline
+    Màu sắc & Chủ đạo xanh dương nhạt (\texttt{\#EAF3FF}) và trắng. & Giữ đúng nền \texttt{\#EAF3FF} ở Light Mode và mở rộng thêm \textbf{Dark Mode} (\texttt{\#111827}). \\ \hline
+    Trang chủ & Thẻ tổng số dư, chi tiêu tháng, tiện ích nhanh, giao dịch gần đây. & Bổ sung phân biệt màu Xanh/Đỏ cho Tổng thu/chi, dải \textit{Khoảnh khắc hôm nay} và tinh gọn 5 tiện ích nhanh. \\ \hline
+    Ngân sách & Chọn danh mục có sẵn và đặt hạn mức. & Bổ sung mục tiêu tổng tháng, đặt tên tùy chỉnh cho danh mục \textit{Khác}, nút xóa ngân sách và cảnh báo 90\%. \\ \hline
+    Xác thực & Đăng nhập Email và giao diện cơ bản. & Hoàn thiện thêm Google Sign-In, Phone OTP (\texttt{Pinput}) và luồng đặt lại mật khẩu. \\ \hline
+    Đóng gói & Dự kiến phát hành thử nghiệm Google Play. & Đã đóng gói file APK debug để cài đặt và kiểm thử trực tiếp trên thiết bị Android. \\ \hline
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% CHƯƠNG 3. TRIỂN KHAI, ĐIỂM MỚI SÁNG TẠO VÀ KIỂM THỬ
+% ==============================================================================
+\chapter{TRIỂN KHAI, ĐIỂM MỚI SÁNG TẠO VÀ KIỂM THỬ}
+
+\section{Môi trường triển khai và cấu trúc mã nguồn}
+Ứng dụng được phát triển và kiểm thử trên môi trường:
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{SDK:} Flutter 3.x, Dart SDK \texttt{\textasciicircum3.13.4}, Gradle Android SDK.
+  \item \textbf{Thiết bị kiểm thử:} Android Emulator (API 36) có Google Play Services.
+  \item \textbf{Tổ chức mã nguồn:} Thư mục \texttt{lib/} gồm 6 file trong \texttt{models/}, 7 file trong \texttt{providers/}, 7 file trong \texttt{repositories/}, 23 file trong \texttt{screens/}, 7 file trong \texttt{services/}, 3 file trong \texttt{theme/} và 5 file trong \texttt{widgets/}.
+\end{itemize}
+
+\section{Điểm mới và điểm sáng tạo của đề tài}
+Nhóm triển khai 06 chức năng kỹ thuật chính trong ứng dụng:
+
+\begin{enumerate}[leftmargin=1cm]
+  \item \textbf{Khoảnh khắc chi tiêu (Expense Moments) với cơ chế lưu dự phòng cục bộ:} Cho phép chụp/chọn ảnh đính kèm từng giao dịch và hiển thị trên Trang chủ lẫn Lịch chi tiêu (\texttt{CalendarScreen}). Lớp \texttt{AddExpenseScreen} xử lý ngoại lệ \texttt{FirebaseException}: nếu Firebase Storage chưa kích hoạt hoặc mất quyền, hệ thống chuyển sang lưu đường dẫn ảnh cục bộ để không làm gián đoạn thao tác lưu giao dịch, đồng thời đếm số ảnh đính kèm tại Hồ sơ cá nhân (\texttt{ProfileScreen}).
+  \item \textbf{Tùy biến nhãn danh mục ``Khác'' theo từng tháng mà giữ nguyên định danh gốc:} Khi người dùng đặt ngân sách cho danh mục \textit{Khác} (ví dụ đặt tên là \textit{Du lịch} cho tháng 11/2026), hệ thống không sinh thêm danh mục dư thừa trong \texttt{Quản lý danh mục} mà lưu nhãn hiển thị trên bản ghi ngân sách tháng đó. Toàn bộ màn hình (\textit{Trang chủ}, \textit{Lịch sử giao dịch}, \textit{Lịch chi tiêu}) sử dụng hàm dùng chung \texttt{resolveTransactionCategoryName} để hiển thị đúng tên đã đặt trong tháng đó trong khi vẫn cộng dồn chính xác mọi giao dịch thuộc \textit{Khác}.
+  \item \textbf{Cơ chế giao dịch nguyên tử (Atomic Firestore Transaction):} Toàn bộ thao tác tạo/sửa/xóa giao dịch và cộng/trừ số dư ví được bọc trong \texttt{FirebaseFirestore.\allowbreak{}instance.\allowbreak{}runTransaction}, loại bỏ hoàn toàn rủi ro lệch số dư khi mạng chập chờn.
+  \item \textbf{Cảnh báo ngân sách 2 tầng và nhắc nhở định kỳ:} Kết hợp thông báo cục bộ hệ thống (\texttt{LocalNotificationService}) và lưu lịch sử thông báo trên Firestore khi chi tiêu danh mục đạt 90\% hoặc vượt 100\% hạn mức, kèm lịch nhắc nhở hằng ngày lúc 20:00.
+  \item \textbf{Bộ nhận diện thương hiệu và cá nhân hóa giao diện:} Tự thiết kế bộ icon \textit{Your Wallet} tối giản (3 màu \texttt{\#45B3F3}, \texttt{\#082C42}, \texttt{\#FAFAF5}), tích hợp Android Adaptive Icons và lưu cấu hình Light (\texttt{\#EAF3FF}) / Dark Mode riêng biệt theo từng tài khoản người dùng qua \texttt{ThemeController}.
+  \item \textbf{Quét hóa đơn tự động (AI OCR) và định dạng nhập tiền tệ:} Lớp \texttt{ReceiptOcrService} sử dụng \texttt{FirebaseAI.googleAI()} với model \texttt{gemini-3.5-flash-lite} nhận trực tiếp mảng byte ảnh (\texttt{Uint8List}) qua \texttt{InlineDataPart} để chạy trên cả Android, iOS và Web. Kết quả JSON trả về tự động điền số tiền, tên món, ghi chú, ngày, danh mục và đính kèm ảnh vào \texttt{AddExpenseScreen}. Đồng thời, \texttt{CurrencyInputFormatter} chuẩn hóa việc nhập liệu số tiền theo dạng \texttt{1.000.000 đ} tại các màn hình thêm/sửa giao dịch, quản lý ví và đặt ngân sách.
+\end{enumerate}
+
+\section{Kết quả triển khai giao diện thực tế}
+Ứng dụng đã hoàn thiện đầy đủ các màn hình chức năng với hai chế độ giao diện Sáng (\texttt{\#EAF3FF}) và Tối (\texttt{\#111827}). Bảng \ref{tab:ui_screens_summary} tổng hợp các nhóm màn hình đã triển khai, kèm theo ảnh chụp thực tế của các màn hình từ Hình \ref{fig:ui_auth} đến Hình \ref{fig:ui_user_logout}.
+
+\begin{table}[H]
+  \caption{Tổng hợp các màn hình chính đã triển khai trên ứng dụng Your Wallet}
+  \label{tab:ui_screens_summary}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.8cm}|L|}
+    \hline
+    \textbf{Nhóm màn hình} & \textbf{Các màn hình và thành phần đã hoàn thiện} \\
+    \hline
+    Xác thực \& Hồ sơ & \texttt{WelcomeScreen}, \texttt{LoginScreen}, \texttt{RegisterScreen}, \texttt{OtpScreen}, \texttt{ForgotPasswordScreen}, \texttt{ProfileScreen}, \texttt{EditProfileScreen}, \texttt{LogoutDialog}. \\ \hline
+    Tài chính cốt lõi & \texttt{HomeScreen} (dải Khoảnh khắc hôm nay), \texttt{WalletsScreen}, \texttt{CategoriesScreen}, \texttt{AddExpenseScreen} (tích hợp AI OCR), \texttt{TransactionListScreen}, \texttt{TransactionDetailScreen}. \\ \hline
+    Lịch, Ngân sách \& Thống kê & \texttt{CalendarScreen}, \texttt{DayDetail}, \texttt{SetBudgetScreen}, \texttt{StatisticScreen}, \texttt{MonthSummaryScreen}, \texttt{NotificationScreen}. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.188\textwidth]{screenshots/Welcom.png}\hfill
+  \includegraphics[width=0.188\textwidth]{screenshots/Register.png}\hfill
+  \includegraphics[width=0.188\textwidth]{screenshots/Log-in-phone.png}\hfill
+  \includegraphics[width=0.188\textwidth]{screenshots/OTP.png}\hfill
+  \includegraphics[width=0.188\textwidth]{screenshots/Forgot-pass.png}
+  \caption{Giao diện Chào mừng, Đăng ký, Đăng nhập SĐT, Xác thực OTP và Quên mật khẩu}
+  \label{fig:ui_auth}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/Lightmode.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Darkmode.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Add-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Add-dark.png}
+  \caption{Giao diện Trang chủ và Thêm giao dịch (Light Mode \& Dark Mode)}
+  \label{fig:ui_home_add}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/History-pay-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/History-pay-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Schedule-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Schedule-dark.png}
+  \caption{Giao diện Lịch sử giao dịch và Lịch chi tiêu (Light Mode \& Dark Mode)}
+  \label{fig:ui_history_schedule}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/Wallet-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Wallet-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Set-wallet-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Set-wallet-dark.png}
+  \caption{Giao diện Quản lý ví và Hộp thoại thiết lập ví (Light Mode \& Dark Mode)}
+  \label{fig:ui_wallet}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/Catalog-red-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Catalog-red-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Catalog-green-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Catalog-green-dark.png}
+  \caption{Giao diện Quản lý danh mục Chi tiêu và Thu nhập (Light Mode \& Dark Mode)}
+  \label{fig:ui_catalog}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/Finance-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Finance-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Static-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Static-dark.png}
+  \caption{Giao diện Đặt ngân sách và Thống kê chi tiêu (Light Mode \& Dark Mode)}
+  \label{fig:ui_budget_stats}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/Summary-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Summary-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Noti-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Noti-dark.png}
+  \caption{Giao diện Tổng kết tháng và Trung tâm thông báo (Light Mode \& Dark Mode)}
+  \label{fig:ui_summary_noti}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.235\textwidth]{screenshots/User-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/User-dark.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Logout-light.png}\hfill
+  \includegraphics[width=0.235\textwidth]{screenshots/Logout-dark.png}
+  \caption{Giao diện Hồ sơ cá nhân và Hộp thoại xác nhận đăng xuất (Light Mode \& Dark Mode)}
+  \label{fig:ui_user_logout}
+\end{figure}
+
+\section{Mức độ ứng dụng trí tuệ nhân tạo (AI) trong quá trình phát triển}
+Nhóm sử dụng công cụ AI để hỗ trợ lập trình và rà soát mã nguồn:
+\begin{itemize}[leftmargin=1cm]
+  \item \textbf{Tỷ lệ đóng góp ước tính:} Khoảng 60\% khối lượng hỗ trợ (chủ yếu ở khâu rà soát lỗi biên dịch, chuẩn hóa xử lý ngoại lệ, sinh mẫu Unit/Widget Test và phác thảo tài liệu); 40\% còn lại do thành viên nhóm trực tiếp thiết kế nghiệp vụ, cấu trúc Firestore, lập trình luồng màn hình, kiểm thử thực tế trên máy ảo và hiệu chỉnh UI/UX theo Figma.
+  \item \textbf{Công cụ và cách áp dụng:} Sử dụng trợ lý lập trình AI để giải quyết xung đột khi gộp nhánh Git, kiểm tra tương thích Dark Mode trên các màn hình, tạo phương án thiết kế icon ứng dụng và viết script kiểm tra. Mọi đoạn mã do AI gợi ý đều được nhóm đọc hiểu, chạy \texttt{flutter analyze}, \texttt{flutter test} và kiểm chứng trực tiếp trên ứng dụng.
+\end{itemize}
+
+\section{Kết quả kiểm thử hệ thống}
+Nhóm thực hiện kiểm thử ở hai cấp độ: kiểm thử tự động (Static Analysis + Unit/Widget Tests) và kiểm thử chức năng thực tế trên Android Emulator.
+
+\begin{table}[H]
+  \caption{Kết quả chạy kiểm thử tự động (\texttt{flutter analyze} và \texttt{flutter test})}
+  \label{tab:test_results}
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.0cm}|L|>{\raggedright\arraybackslash}p{2.8cm}|}
+    \hline
+    \textbf{Tệp / Lệnh kiểm thử} & \textbf{Phạm vi kiểm tra} & \textbf{Kết quả} \\
+    \hline
+    \texttt{flutter analyze --no-pub} & Phân tích tĩnh toàn bộ mã nguồn Dart & \textbf{No issues found!} \\ \hline
+    \texttt{month\_\allowbreak{}summary\_\allowbreak{}logic\_\allowbreak{}test.dart} & Kiểm tra logic ngưỡng ngân sách ($<$90\%, 90\%, 100\%, vượt mức) & 4/4 Passed \\ \hline
+    \texttt{bottom\_nav\_test.dart} & Kiểm tra hiển thị 5 nút điều hướng, chuyển màn hình và Dark Mode & 10/10 Passed \\ \hline
+    \texttt{transaction\_\allowbreak{}model\_\allowbreak{}test.dart} & Kiểm tra chuyển đổi dữ liệu Firestore Timestamp và tiêu đề giao dịch & 1/1 Passed \\ \hline
+    \texttt{widget\_test.dart} & Kiểm tra hộp thoại xác nhận đăng xuất (\texttt{LogoutDialog}) & 2/2 Passed \\ \hline
+    \texttt{receipt\_\allowbreak{}ocr\_\allowbreak{}service\_\allowbreak{}test.dart} & Kiểm tra phân tích JSON trả về từ OCR và xử lý dữ liệu lỗi & 4/4 Passed \\ \hline
+    \texttt{currency\_\allowbreak{}input\_\allowbreak{}formatter\_\allowbreak{}test.dart} & Kiểm tra định dạng nhập tiền \texttt{1.000.000 đ} và xóa ký tự & 4/4 Passed \\ \hline
+    \textbf{Tổng cộng} & \textbf{Toàn bộ bộ test tự động} & \textbf{25/25 Passed (100\%)} \\ \hline
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+% KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% ==============================================================================
+\chapter*{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\addcontentsline{toc}{chapter}{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section*{1. Kết quả đạt được}
+Ứng dụng \textbf{Your Wallet} đã hoàn thành các mục tiêu đề ra:
+\begin{itemize}[leftmargin=1cm]
+  \item Xây dựng ứng dụng Flutter kết nối Firebase (Auth, Firestore, Storage) với hơn 20 màn hình chức năng.
+  \item Giữ tính nhất quán dữ liệu ví và giao dịch qua Firestore Transaction, cùng các tính năng Khoảnh khắc chi tiêu, Cảnh báo ngân sách 90\%, Đặt tên tùy chỉnh danh mục \textit{Khác} theo tháng và Light/Dark Mode.
+  \item Hoàn thiện đóng gói nhận diện thương hiệu (tên ứng dụng \textbf{Your Wallet}, bộ icon mới), tích hợp quét hóa đơn AI OCR (\texttt{firebase\_ai}), định dạng nhập tiền tệ và vượt qua 25/25 bài kiểm thử tự động không có cảnh báo tĩnh.
+\end{itemize}
+
+\section*{2. Hạn chế còn tồn tại}
+\begin{itemize}[leftmargin=1cm]
+  \item Chức năng đồng bộ ảnh khoảnh khắc lên đám mây phụ thuộc vào việc kích hoạt Firebase Storage trên gói dịch vụ phù hợp (hiện tự động fallback lưu cục bộ trên máy).
+  \item Chức năng gửi OTP qua SMS thật và Google Sign-In yêu cầu cấu hình đầy đủ SHA-1/SHA-256 trên Firebase Console đối với từng máy phát triển.
+\end{itemize}
+
+\section*{3. Hướng phát triển}
+Trong các phiên bản tiếp theo, nhóm định hướng mở rộng:
+\begin{itemize}[leftmargin=1cm]
+  \item Xuất báo cáo thu chi định kỳ sang định dạng \textbf{CSV / PDF}.
+  \item Hỗ trợ \textbf{giao dịch định kỳ tự động} (tiền trọ, hóa đơn điện nước, đăng ký dịch vụ).
+  \item Hỗ trợ đa tiền tệ và đồng bộ tỷ giá theo thời gian thực.
+\end{itemize}
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO (CHUẨN IEEE)
+% ==============================================================================
+\begin{thebibliography}{9}
+  \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+
+  \bibitem{flutter_docs}
+  Google LLC, ``Flutter Documentation -- Build apps for any screen,'' [Online]. Available: \url{https://docs.flutter.dev/}. [Accessed: Dec. 2026].
+
+  \bibitem{firebase_docs}
+  Google LLC, ``Firebase for Flutter -- Cloud Firestore, Authentication, and Storage,'' [Online]. Available: \url{https://firebase.google.com/docs/flutter/setup}. [Accessed: Dec. 2026].
+
+  \bibitem{provider_pkg}
+  R. Rousselet, ``provider -- A wrapper around InheritedWidget to make them easier to use and more reusable,'' pub.dev, [Online]. Available: \url{https://pub.dev/packages/provider}. [Accessed: Dec. 2026].
+
+  \bibitem{gorouter_pkg}
+  Flutter Team, ``go\_router -- A declarative router for Flutter based on Navigation 2,'' pub.dev, [Online]. Available: \url{https://pub.dev/packages/go_router}. [Accessed: Dec. 2026].
+
+  \bibitem{local_notif}
+  M. Bui, ``flutter\_local\_notifications -- A cross platform plugin for displaying local notifications,'' pub.dev, [Online]. Available: \url{https://pub.dev/packages/flutter_local_notifications}. [Accessed: Dec. 2026].
+
+  \bibitem{dart_lang}
+  Google LLC, ``Dart Language Tour and Effective Dart,'' [Online]. Available: \url{https://dart.dev/language}. [Accessed: Dec. 2026].
+\end{thebibliography}
+
+\end{document}
